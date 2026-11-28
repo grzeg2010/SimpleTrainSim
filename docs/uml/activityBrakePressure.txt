@@ -1,0 +1,9 @@
+@startuml
+start
+repeat
+    :Air stored in brake pipe;
+repeat while (Brake lever moved) is (no) not (yes)
+:Air moves to brake cylinder;
+:Braking force is applied;
+stop
+@enduml

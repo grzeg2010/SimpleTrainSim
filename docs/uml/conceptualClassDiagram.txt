@@ -25,9 +25,9 @@ namespace SimpleTrainSimCld {
 class Train {
     weight
     axles count
-    /speed
-    throttle
-    braking force
+    speed
+    throttle position
+    brake lever position
     aerodynamic efficiency
 }
 
@@ -46,9 +46,10 @@ class "Electric drive CE" as ce_electric_drive {}
 
 class "Direct drive CE" as ce_direct_drive {}
 
-class Brake {
-    max force
-    current force
+class Brakes {
+    brake pipe
+    max brake pipe charge
+    cylinder
 }
 
 class HUD {
@@ -142,7 +143,7 @@ class Leaves {
 Train "1" *-- "1" HUD : displays >
 Train "1" *-up- "1" deadmans_switch : secures <
 Train "1" *-up- "1" Engine : powers <
-Train "1" *-up- "1" Brake : slows <
+Train "1" *-up- "1" Brakes : slows <
 Train "*" -right- "1" Route : rides on >
 Train "1" -left- "*" physical_force : impacts <
 HUD "1" *-- "*" Indicator : consists of >
