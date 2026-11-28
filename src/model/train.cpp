@@ -32,7 +32,7 @@ Train::Train
     this->m_speed = 0.0;
     this->m_throttlePos = 0;
 
-    this->m_engine = new ElectricEngine(max_engine_power, this);
+    this->m_engine = new Engine(max_engine_power, this);
     connect(this, &Train::throttlePosChanged, m_engine, &Engine::read_throttle_change);
 
     this-> m_brakes = new Brakes(this);
