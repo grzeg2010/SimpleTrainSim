@@ -181,7 +181,6 @@ Simple Qt application designed to simulate realistic train physics and display c
     \item \textit{Add route} panel must let the user upload a JSON file with route height points.
     \item \textit{Add train} panel must display train creation wizard. Some fields must allow the user to choose predefined values:
     \begin{itemize}
-        \item engine type (electric, combustion with electric drive, combustion with direct drive)
         \item HUD layout
         \item speed indicator design
         \item throttle indicator design
@@ -357,6 +356,13 @@ Simple Qt application designed to simulate realistic train physics and display c
     \includegraphics[width=15cm]{uml/build/sequenceEmergencyBrakeReset.png}
     \caption{Sequence diagram - emergency brake}
     \vspace*{-3cm}
+\end{figure}
+
+\section{Activity diagrams}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{uml/build/activityBrakePressure.png}
+    \caption{Activity diagram - brake pressure}
 \end{figure}
 
 \vspace*{3cm}

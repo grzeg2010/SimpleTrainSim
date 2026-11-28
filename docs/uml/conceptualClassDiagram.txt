@@ -33,18 +33,12 @@ class Train {
 
 abstract class Engine {
     max power
+    target power
     current power
+    current force
+    max force
+    throttle pos
 }
-
-class "Electric engine" as electric_engine {}
-
-class "Combustion engine" as combustion_engine {
-    fuel level
-}
-
-class "Electric drive CE" as ce_electric_drive {}
-
-class "Direct drive CE" as ce_direct_drive {}
 
 class Brakes {
     brake pipe
@@ -154,11 +148,6 @@ Indicator <|-- braking_indicator
 Indicator <|-- wheelslip_indicator
 Indicator <|-- gradient_indicator
 Indicator <|-- acceleration_indicator : {complete,disjoint}
-
-Engine <|-up- electric_engine
-Engine <|-up- combustion_engine
-combustion_engine <|-- ce_electric_drive
-combustion_engine <|-- ce_direct_drive : {complete, disjoint}
 
 Route "1" *-down- "*" route_point : consists of >
 Route "1" -right- "*" Environment : impacts <
