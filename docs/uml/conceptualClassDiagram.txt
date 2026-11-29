@@ -28,7 +28,7 @@ class Train {
     speed
     throttle position
     brake lever position
-    aerodynamic efficiency
+    frontal area in m<sup>2</sup>
 }
 
 abstract class Engine {
@@ -100,25 +100,10 @@ class "Route point" as route_point {
     /adhesion
 }
 
-class "Physical force" as physical_force
-
-class Gravity {
-    {static} acceleration = 9.81m/s<sup>2</sup>
-}
-
-class "Aerodynamic drag" as aerodynamic_drag {
-    {static} drag per speed modifier
-}
-
-class "Mechanical resistance" as mechanical_resistance {
-    min bearing friction
-    max bearing friction
-}
-
-class "Rolling resistance" as rolling_resistance {}
-
-class "Engine force" as engine_force {
-    current power
+class "Davis formula" as davis_formula {
+    {static} coefficient a
+    {static} coefficient b
+    {static} coefficient c
 }
 
 class Environment {
@@ -147,7 +132,7 @@ Train "1" *-up- "1" deadmans_switch : secures <
 Train "1" *-up- "1" Engine : powers <
 Train "1" *-up- "1" Brakes : slows <
 Train "*" -right- "1" Route : rides on >
-Train "1" -left- "*" physical_force : impacts <
+Train "1" -left- "*" davis_formula : impacts <
 GUI "1" *-- "*" Indicator : consists of >
 GUI "1" *-- "*" Lever : consists of >
 
@@ -167,12 +152,6 @@ Environment <|-- Dampness : {complete,disjoint}
 Environment <|-- Temperature
 Environment <|-- Wind
 Environment <|-- Leaves
-
-physical_force <|-- Gravity : {complete,disjoint}
-physical_force <|-- aerodynamic_drag
-physical_force <|-- rolling_resistance
-physical_force <|-- mechanical_resistance
-physical_force <|-- engine_force
 }
 
 @enduml
