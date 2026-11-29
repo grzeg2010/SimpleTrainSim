@@ -20,7 +20,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 Train::Train
 (
-    int weight, int axles_count, int aerodynamic_efficiency,
+    int weight, int axles_count, double frontal_area_m2,
     double max_engine_power,
     QObject *parent
 )
@@ -28,7 +28,7 @@ Train::Train
 {
     this->m_weight = weight;
     this->m_axlesCount = axles_count;
-    this->m_aerodynamicEfficiency = aerodynamic_efficiency;
+    this->m_frontalAreaM2 = frontal_area_m2;
     this->m_speed = 0.0;
     this->m_throttlePos = 0;
 
@@ -60,7 +60,7 @@ void Train::setWeight(int weight) { m_weight = weight; }
 int Train::axlesCount() { return m_axlesCount; }
 int Train::throttlePos() { return m_throttlePos; }
 int Train::brakeLeverPos() { return m_brakeLeverPos; }
-int Train::aerodynamicEfficiency() { return m_aerodynamicEfficiency; }
+int Train::frontalAreaM2() { return m_frontalAreaM2; }
 double Train::speed() { return m_speed; }
 
 Engine* Train::getEngineAddress() { return m_engine; }
@@ -77,15 +77,15 @@ void Train::calculate_speed(double deltaTimeInSeconds)
     double speed_kmh = std::abs(m_speed) * 3.6;
 
     double weight_in_tonnes = m_weight / 1000.0;
-    double weight_per_axle = weight_in_tonnes / m_axlesCount;
+    double tonnes_per_axle = weight_in_tonnes / m_axlesCount;
 
-    double davis_A = 6.374 + (129 / weight_per_axle);
-    double davis_B = 0.1371 * speed_kmh;
-    double frontal_area = 12.3;
-    double davis_C = (0.009243 * frontal_area * speed_kmh * speed_kmh) / weight_in_tonnes;
     double braking_force = m_brakes->cylinder() * 1000;
 
-    double total_resistance_force = (davis_A + davis_B + davis_C + braking_force) * weight_in_tonnes;
+    double total_resistance_force = (DavisFormula::coefficient_a(tonnes_per_axle)
+                                     + DavisFormula::coefficient_b(speed_kmh)
+                                     + DavisFormula::coefficient_c(m_frontalAreaM2, speed_kmh, weight_in_tonnes)
+                                     + braking_force)
+                                    * weight_in_tonnes;
 
     double tractive_force = m_engine->currentForce();
 

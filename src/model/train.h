@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 #include <QThread>
 
 #include "brakes.h"
+#include "davisformula.h"
 #include "engine.h"
 
 class Train : public QObject
@@ -40,8 +41,8 @@ class Train : public QObject
     int m_brakeLeverPos;
     Q_PROPERTY(int brakeLeverPos READ brakeLeverPos WRITE setBrakeLeverPos NOTIFY brakeLeverPosChanged FINAL)
 
-    int m_aerodynamicEfficiency; // percent 0-100
-    Q_PROPERTY(int aerodynamicEfficiency READ aerodynamicEfficiency FINAL)
+    int m_frontalAreaM2; // percent 0-100
+    Q_PROPERTY(int frontalAreaM2 READ frontalAreaM2 FINAL)
 
     double m_speed;
     Q_PROPERTY(double speed READ speed NOTIFY speedChanged FINAL)
@@ -55,7 +56,7 @@ class Train : public QObject
 public:
     explicit Train
     (
-        int weight, int axles_count, int aerodynamic_efficiency,
+        int weight, int axles_count, double frontal_area_m2,
         double max_engine_power,
         QObject *parent = nullptr
     );
@@ -71,7 +72,7 @@ public:
     int axlesCount();
     int throttlePos();
     int brakeLeverPos();
-    int aerodynamicEfficiency();
+    int frontalAreaM2();
     double speed();
 
     Engine* getEngineAddress();

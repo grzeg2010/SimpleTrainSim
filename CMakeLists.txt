@@ -52,6 +52,7 @@ qt_add_qml_module(appSimpleTrainSim
         SOURCES src/model/engine/engine.h src/model/engine/engine.cpp
         RESOURCES SimpleTrainSim.qrc
         SOURCES src/model/brakes.h src/model/brakes.cpp
+        SOURCES src/model/davisformula.h src/model/davisformula.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
