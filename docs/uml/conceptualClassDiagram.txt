@@ -46,34 +46,42 @@ class Brakes {
     cylinder
 }
 
-class HUD {
-    layout
+class GUI {
+    width
+    height
+    title
+}
+
+abstract class Lever {
+    width
+    height
+}
+
+class "Throttle lever" as throttle_lever {
+    step size
+}
+
+class "Brake lever" as brake_lever {
+    step size
 }
 
 abstract class Indicator {
     width
     height
-    shape
-    resolution
 }
 
 class "Speed indicator" as speed_indicator {
-
+    speed
+    max speed
 }
 
 class "Throttle indicator" as throttle_indicator {
-    type {setting, force}
 }
 
 class "Braking indicator" as braking_indicator {
-    type {setting, force}
+    brake pipe percentage
+    cylinder percentage
 }
-
-class "Wheelslip indicator" as wheelslip_indicator {}
-
-class "Gradient indicator" as gradient_indicator {}
-
-class "Acceleration indicator" as acceleration_indicator{}
 
 class "Deadman's switch" as deadmans_switch {
     interval
@@ -134,20 +142,21 @@ class Leaves {
     leaf coverage
 }
 
-Train "1" *-- "1" HUD : displays >
+Train "1" *-- "1" GUI : displays >
 Train "1" *-up- "1" deadmans_switch : secures <
 Train "1" *-up- "1" Engine : powers <
 Train "1" *-up- "1" Brakes : slows <
 Train "*" -right- "1" Route : rides on >
 Train "1" -left- "*" physical_force : impacts <
-HUD "1" *-- "*" Indicator : consists of >
+GUI "1" *-- "*" Indicator : consists of >
+GUI "1" *-- "*" Lever : consists of >
+
+Lever <|-- throttle_lever
+Lever <|-- brake_lever : {complete,disjoint}
 
 Indicator <|-- speed_indicator
 Indicator <|-- throttle_indicator
-Indicator <|-- braking_indicator
-Indicator <|-- wheelslip_indicator
-Indicator <|-- gradient_indicator
-Indicator <|-- acceleration_indicator : {complete,disjoint}
+Indicator <|-- braking_indicator: {complete,disjoint}
 
 Route "1" *-down- "*" route_point : consists of >
 Route "1" -right- "*" Environment : impacts <
